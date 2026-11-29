@@ -7,7 +7,7 @@ plugins {
 }
 
 dependencies {
-    implementation(exampleLibs.hibernate.reactive4.core)
+    implementation(exampleLibs.hibernate.reactive5.core)
     implementation(exampleLibs.vertx.jdbc.client)
     implementation(exampleLibs.agroal.pool)
     implementation(exampleLibs.logback)
@@ -18,7 +18,7 @@ dependencies {
 
     runtimeOnly(exampleLibs.h2)
 
-    testFixturesImplementation(exampleLibs.hibernate.reactive4.core)
+    testFixturesImplementation(exampleLibs.hibernate.reactive5.core)
     testFixturesImplementation(projects.jpqlRender)
 }
 
