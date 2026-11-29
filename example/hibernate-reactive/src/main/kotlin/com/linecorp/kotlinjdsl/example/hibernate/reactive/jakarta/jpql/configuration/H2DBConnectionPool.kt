@@ -6,7 +6,7 @@ import io.vertx.jdbcclient.JDBCPool
 import io.vertx.sqlclient.Pool
 import io.vertx.sqlclient.PoolOptions
 import io.vertx.sqlclient.SqlConnectOptions
-import org.hibernate.reactive.pool.impl.DefaultSqlClientPool
+import org.hibernate.reactive.pool.internal.DefaultSqlClientPool
 import java.net.URI
 
 class H2DBConnectionPool : DefaultSqlClientPool() {
