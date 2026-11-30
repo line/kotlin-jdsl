@@ -11,11 +11,11 @@ internal object ExpressionUtils {
     /**
      * Returns `true` if the expression is a [JpqlValue] containing a basic type.
      *
-     * Basic types are [String], [Number], [Boolean], [Enum], [UUID], [Temporal], [Date], [Calendar], [ByteArray], [CharArray].
+     * Basic types are [String], [Number], [Boolean], [Char], [Enum], [UUID], [Temporal], [Date], [Calendar], [ByteArray], [CharArray].
      * https://jakarta.ee/specifications/persistence/3.2/jakarta-persistence-spec-3.2#a486
      *
      * If all values in the IN or NOT IN clause are basic types, they can be grouped into a single parameter
-     * (e.g. `IN (?1)` where `?1` is a `List`) for query plan caching optimization.
+     * (e.g. `IN ?1` where `?1` is a `List`) for query plan caching optimization.
      * Other types (like Entities or Paths) often require individual rendering or specific serialization logic
      * (e.g. extracting an ID from an Entity) and therefore cannot be safely grouped into a single raw value collection.
      */
