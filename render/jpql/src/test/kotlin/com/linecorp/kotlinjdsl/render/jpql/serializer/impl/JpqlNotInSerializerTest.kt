@@ -74,7 +74,6 @@ class JpqlNotInSerializerTest : WithAssertions {
             writer.write(" ")
             writer.write("NOT IN")
             writer.write(" ")
-            writer.writeParentheses(any())
             serializer.serialize(singleParam, writer, context)
         }
     }

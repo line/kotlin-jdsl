@@ -35,10 +35,7 @@ class JpqlNotInSerializer : JpqlSerializer<JpqlNotIn<*>> {
             val compareValues = part.compareValues.toList()
             if (compareValues.all { ExpressionUtils.isBasicType(it) }) {
                 val values = compareValues.map { (it as JpqlValue<*>).value }
-                val singleParam = Expressions.value(values)
-                writer.writeParentheses {
-                    delegate.serialize(singleParam, writer, context)
-                }
+                delegate.serialize(Expressions.value(values), writer, context)
             } else {
                 writer.writeParentheses {
                     writer.writeEach(compareValues, separator = ", ") {

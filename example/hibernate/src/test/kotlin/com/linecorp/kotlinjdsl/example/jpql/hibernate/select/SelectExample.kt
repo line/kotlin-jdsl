@@ -424,4 +424,27 @@ class SelectExample : WithAssertions {
             ),
         )
     }
+
+    @Test
+    fun `in and notIn with basic type values`() {
+        // when
+        val inQuery =
+            jpql {
+                select(path(Author::name))
+                    .from(entity(Author::class))
+                    .where(path(Author::name).`in`("Author01", "Author02"))
+            }
+        val notInQuery =
+            jpql {
+                select(path(Author::name))
+                    .from(entity(Author::class))
+                    .where(path(Author::name).notIn("Author01", "Author02"))
+            }
+
+        // then
+        assertThat(entityManager.createQuery(inQuery, context).resultList)
+            .containsExactlyInAnyOrder("Author01", "Author02")
+        assertThat(entityManager.createQuery(notInQuery, context).resultList)
+            .containsExactlyInAnyOrder("Author03", "Author04")
+    }
 }
