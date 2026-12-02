@@ -11,7 +11,7 @@ plugins {
 }
 
 group = "com.linecorp.kotlin-jdsl"
-version = "3.10.0"
+version = "3.11.0-SNAPSHOT"
 
 repositories {
     mavenCentral()
