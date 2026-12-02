@@ -40,18 +40,58 @@ class JpqlNotInSerializerTest : WithAssertions {
     }
 
     @Test
-    fun serialize() {
+    fun `serialize() draws a single parameter, when the compareValues are basic types`() {
         // given
-        val expressions = listOf(
-            expression2,
-            expression3,
-            expression4,
-        )
+        val expressions =
+            listOf(
+                expression2,
+                expression3,
+                expression4,
+            )
 
-        val part = Predicates.notIn(
-            expression1,
-            expressions,
-        )
+        val part =
+            Predicates.notIn(
+                expression1,
+                expressions,
+            )
+        val context = TestRenderContext(serializer)
+
+        val singleParam =
+            Expressions.value(
+                listOf(
+                    BigDecimal.valueOf(100),
+                    BigDecimal.valueOf(200),
+                    BigDecimal.valueOf(300),
+                ),
+            )
+
+        // when
+        sut.serialize(part as JpqlNotIn<*>, writer, context)
+
+        // then
+        verifySequence {
+            serializer.serialize(expression1, writer, context)
+            writer.write(" ")
+            writer.write("NOT IN")
+            writer.write(" ")
+            serializer.serialize(singleParam, writer, context)
+        }
+    }
+
+    @Test
+    fun `serialize() draws parameters, when the compareValues contain non-basic types`() {
+        // given
+        val expressions =
+            listOf(
+                expression2,
+                expression1,
+            )
+
+        val part =
+            Predicates.notIn(
+                expression1,
+                expressions,
+            )
         val context = TestRenderContext(serializer)
 
         // when
@@ -66,18 +106,48 @@ class JpqlNotInSerializerTest : WithAssertions {
             writer.writeParentheses(any())
             writer.writeEach(expressions, ", ", any())
             serializer.serialize(expression2, writer, context)
-            serializer.serialize(expression3, writer, context)
-            serializer.serialize(expression4, writer, context)
+            serializer.serialize(expression1, writer, context)
         }
     }
 
     @Test
-    fun `serialize() draws 0 = 1, when the compareValues is empty`() {
+    fun `serialize() draws parameters, when the compareValues are not basic types`() {
+        // given
+        val expressions =
+            listOf(
+                expression1,
+            )
+
+        val part =
+            Predicates.notIn(
+                expression1,
+                expressions,
+            )
+        val context = TestRenderContext(serializer)
+
+        // when
+        sut.serialize(part as JpqlNotIn<*>, writer, context)
+
+        // then
+        verifySequence {
+            serializer.serialize(expression1, writer, context)
+            writer.write(" ")
+            writer.write("NOT IN")
+            writer.write(" ")
+            writer.writeParentheses(any())
+            writer.writeEach(expressions, ", ", any())
+            serializer.serialize(expression1, writer, context)
+        }
+    }
+
+    @Test
+    fun `serialize() draws 1 = 1, when the compareValues is empty`() {
         // Given
-        val part = Predicates.notIn(
-            expression1,
-            emptyList(),
-        )
+        val part =
+            Predicates.notIn(
+                expression1,
+                emptyList(),
+            )
         val context = TestRenderContext(serializer)
 
         // When
@@ -85,7 +155,7 @@ class JpqlNotInSerializerTest : WithAssertions {
 
         // Then
         verifySequence {
-            writer.write("0 = 1")
+            writer.write("1 = 1")
         }
     }
 }

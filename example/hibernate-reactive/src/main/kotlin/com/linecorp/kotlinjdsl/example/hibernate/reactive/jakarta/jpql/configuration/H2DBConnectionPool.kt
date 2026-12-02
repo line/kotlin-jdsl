@@ -6,7 +6,7 @@ import io.vertx.jdbcclient.JDBCPool
 import io.vertx.sqlclient.Pool
 import io.vertx.sqlclient.PoolOptions
 import io.vertx.sqlclient.SqlConnectOptions
-import org.hibernate.reactive.pool.impl.DefaultSqlClientPool
+import org.hibernate.reactive.pool.internal.DefaultSqlClientPool
 import java.net.URI
 
 class H2DBConnectionPool : DefaultSqlClientPool() {
@@ -15,8 +15,8 @@ class H2DBConnectionPool : DefaultSqlClientPool() {
         connectOptions: T,
         poolOptions: PoolOptions,
         vertx: Vertx,
-    ): Pool {
-        return JDBCPool.pool(
+    ): Pool =
+        JDBCPool.pool(
             vertx,
             JDBCConnectOptions()
                 .setJdbcUrl(connectOptions.host)
@@ -25,5 +25,4 @@ class H2DBConnectionPool : DefaultSqlClientPool() {
                 .setDatabase(connectOptions.database),
             poolOptions,
         )
-    }
 }

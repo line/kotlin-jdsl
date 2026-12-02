@@ -14,13 +14,13 @@ jobs:
     name: Lint Commit Message
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Setup Node
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
-          node-version: 24.x
+          node-version: 26.x
       - name: Install dependencies
         run: npm install
       - name: Validate all commits from PR
@@ -29,21 +29,29 @@ jobs:
     name: Lint Kotlin
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Set up JDK 17
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v6
         with:
           java-version: '17'
-          distribution: 'adopt'
+          distribution: 'temurin'
           cache: gradle
       - name: Validate Gradle wrapper
         uses: gradle/actions/wrapper-validation@v6
       - name: Lint Kotlin with Gradle
-        run: |
-          ./gradlew lintKotlin
-          ./gradlew -p support/spring-data-jpa-boot4 lintKotlin
-          ./gradlew -p example/spring-data-jpa-boot4 lintKotlin
+        run: ./gradlew lintKotlin
       - name: Cleanup Gradle Cache
         run: |
           rm -f ~/.gradle/caches/modules-2/modules-2.lock
           rm -f ~/.gradle/caches/modules-2/gc.properties
+  renovate-config:
+    name: Validate Renovate Config
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26.x
+      - name: Validate renovate.json
+        run: npx -y -p renovate renovate-config-validator

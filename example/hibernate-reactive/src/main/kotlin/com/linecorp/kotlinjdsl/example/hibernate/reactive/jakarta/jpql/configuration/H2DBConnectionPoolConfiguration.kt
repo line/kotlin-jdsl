@@ -2,7 +2,7 @@ package com.linecorp.kotlinjdsl.example.hibernate.reactive.jakarta.jpql.configur
 
 import io.vertx.sqlclient.SqlConnectOptions
 import org.hibernate.internal.util.config.ConfigurationHelper
-import org.hibernate.reactive.pool.impl.DefaultSqlClientPoolConfiguration
+import org.hibernate.reactive.pool.internal.DefaultSqlClientPoolConfiguration
 import org.hibernate.reactive.provider.Settings
 import java.net.URI
 
