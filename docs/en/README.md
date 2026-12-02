@@ -1,5 +1,5 @@
 ---
-description: 'Latest stable version: 3.10.0-SNAPSHOT'
+description: 'Latest stable version: 3.10.0'
 ---
 
 # Kotlin JDSL
