@@ -98,7 +98,6 @@ class JpqlInSerializerTest : WithAssertions {
             writer.write(" ")
             writer.write("IN")
             writer.write(" ")
-            writer.writeParentheses(any())
             serializer.serialize(singleParam, writer, context)
         }
     }
@@ -137,7 +136,6 @@ class JpqlInSerializerTest : WithAssertions {
             writer.write(" ")
             writer.write("IN")
             writer.write(" ")
-            writer.writeParentheses(any())
             serializer.serialize(singleParam, writer, context)
         }
     }
@@ -179,7 +177,6 @@ class JpqlInSerializerTest : WithAssertions {
             writer.write(" ")
             writer.write("IN")
             writer.write(" ")
-            writer.writeParentheses(any())
             serializer.serialize(singleParam, writer, context)
         }
     }
@@ -221,7 +218,6 @@ class JpqlInSerializerTest : WithAssertions {
             writer.write(" ")
             writer.write("IN")
             writer.write(" ")
-            writer.writeParentheses(any())
             serializer.serialize(singleParam, writer, context)
         }
     }
@@ -263,7 +259,6 @@ class JpqlInSerializerTest : WithAssertions {
             writer.write(" ")
             writer.write("IN")
             writer.write(" ")
-            writer.writeParentheses(any())
             serializer.serialize(singleParam, writer, context)
         }
     }
@@ -305,7 +300,6 @@ class JpqlInSerializerTest : WithAssertions {
             writer.write(" ")
             writer.write("IN")
             writer.write(" ")
-            writer.writeParentheses(any())
             serializer.serialize(singleParam, writer, context)
         }
     }
@@ -347,7 +341,6 @@ class JpqlInSerializerTest : WithAssertions {
             writer.write(" ")
             writer.write("IN")
             writer.write(" ")
-            writer.writeParentheses(any())
             serializer.serialize(singleParam, writer, context)
         }
     }
@@ -389,7 +382,6 @@ class JpqlInSerializerTest : WithAssertions {
             writer.write(" ")
             writer.write("IN")
             writer.write(" ")
-            writer.writeParentheses(any())
             serializer.serialize(singleParam, writer, context)
         }
     }
@@ -431,7 +423,6 @@ class JpqlInSerializerTest : WithAssertions {
             writer.write(" ")
             writer.write("IN")
             writer.write(" ")
-            writer.writeParentheses(any())
             serializer.serialize(singleParam, writer, context)
         }
     }
@@ -473,7 +464,6 @@ class JpqlInSerializerTest : WithAssertions {
             writer.write(" ")
             writer.write("IN")
             writer.write(" ")
-            writer.writeParentheses(any())
             serializer.serialize(singleParam, writer, context)
         }
     }
@@ -515,7 +505,6 @@ class JpqlInSerializerTest : WithAssertions {
             writer.write(" ")
             writer.write("IN")
             writer.write(" ")
-            writer.writeParentheses(any())
             serializer.serialize(singleParam, writer, context)
         }
     }
