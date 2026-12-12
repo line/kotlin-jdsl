@@ -24,6 +24,7 @@ import com.linecorp.kotlinjdsl.dsl.jpql.join.impl.FetchJoinDsl
 import com.linecorp.kotlinjdsl.dsl.jpql.join.impl.JoinDsl
 import com.linecorp.kotlinjdsl.dsl.jpql.select.SelectQueryFromStep
 import com.linecorp.kotlinjdsl.dsl.jpql.select.SelectQueryOrderByStep
+import com.linecorp.kotlinjdsl.dsl.jpql.select.SelectQueryWhereStep
 import com.linecorp.kotlinjdsl.dsl.jpql.select.impl.SelectQueryFromStepDsl
 import com.linecorp.kotlinjdsl.dsl.jpql.select.impl.SetOperator
 import com.linecorp.kotlinjdsl.dsl.jpql.select.impl.SetOperatorQueryDsl
@@ -40,6 +41,7 @@ import com.linecorp.kotlinjdsl.querymodel.jpql.expression.Expression
 import com.linecorp.kotlinjdsl.querymodel.jpql.expression.Expressionable
 import com.linecorp.kotlinjdsl.querymodel.jpql.expression.Expressions
 import com.linecorp.kotlinjdsl.querymodel.jpql.expression.Subquery
+import com.linecorp.kotlinjdsl.querymodel.jpql.from.Fromable
 import com.linecorp.kotlinjdsl.querymodel.jpql.join.JoinType
 import com.linecorp.kotlinjdsl.querymodel.jpql.path.Path
 import com.linecorp.kotlinjdsl.querymodel.jpql.path.Pathable
@@ -2954,6 +2956,20 @@ open class Jpql : JpqlDsl {
             distinct = false,
             listOf(expr.toExpression()) + exprs.map { it.toExpression() },
         )
+
+    /**
+     * Creates a select clause in a select from query.
+     */
+    @SinceJdsl("3.11.0")
+    inline fun <reified T : Any> selectFrom(
+        expr: Entityable<T>,
+        vararg froms: Fromable?,
+    ): SelectQueryWhereStep<T> =
+        select(expr)
+            .from(
+                expr,
+                *froms,
+            )
 
     /**
      * Creates a select clause in a select query.
