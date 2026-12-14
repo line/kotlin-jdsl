@@ -130,9 +130,9 @@ from(
 
 ### Select From clause
 
-select statement의 select clause와 from clause를 한 번에 만들기 위해, `selectFrom()`을 이용할 수 있습니다.
-`selectFrom()`은 [Entity](entities.md)와 [Join](statements.md#Join-For-SelectFrom)을 파라미터로 받아 어떤 entity를 통해 조회가 되는지 표현합니다.
-`selectFrom()`은 기존의 `select()`, `from()`을 각각 호출하는 것과 동일한 효과를 가져옵니다.
+`selectFrom()`은 하나의 [Entity](entities.md)를 선택하면서 from 절을 함께 만듭니다.
+추가 엔티티나 [join](statements.md#join-for-selectfrom)은 `froms`로 전달하며, select 절이 아닌 from 절에 포함됩니다.
+이 단축 함수는 `select(entity).from(entity, *froms)`를 호출하는 것과 같습니다.
 
 ```kotlin
 // selectFrom stmt
@@ -145,6 +145,16 @@ select(
     entity(Author::class)
 )
 ```
+
+`selectFrom()`은 `SelectQueryWhereStep<T>`를 반환하므로 뒤에 `.distinct()`를 호출할 수 없습니다.
+DISTINCT 선택에는 `selectDistinct()`와 `from()`을 사용합니다.
+
+```kotlin
+selectDistinct(entity(Author::class))
+    .from(entity(Author::class))
+```
+
+`selectFrom()`은 첫 번째 엔티티 인자 하나만 선택합니다. 여러 표현식을 선택하려면 위 [Select clause](#select-clause) 절의 예시처럼 `select()`와 `from()`을 사용합니다.
 
 #### Join For SelectFrom
 
@@ -190,7 +200,7 @@ selectFrom(
 )
 ```
 
-`join()` 이후에 `as()`를 호출하 것 또한 [Join](statements.md#Join)와 동일한 결과를 얻을 수 있습니다.
+`join()` 이후에 `as()`를 호출하는 것 또한 [Join](statements.md#Join)와 동일한 결과를 얻을 수 있습니다.
 
 ```kotlin
 selectFrom(

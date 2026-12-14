@@ -128,9 +128,9 @@ from(
 
 ### Select From clause
 
-Use `selectFrom()` and pass [Entity](entities.md) and [Join](statements.md#Join-For-SelectFrom) to specify the entities for selection.
-In the `selectFrom()` function you can create the select and from clause at once.
-'SelectFrom()' has the same effect as calling the existing 'select()' and 'from()', respectively.
+Use `selectFrom()` to select one [Entity](entities.md) and create its from clause at once.
+Pass additional entities or [joins](statements.md#join-for-selectfrom) as `froms`; they belong to the from clause, not the select clause.
+This shortcut is equivalent to calling `select(entity).from(entity, *froms)`.
 
 ```kotlin
 // selectFrom stmt
@@ -143,6 +143,16 @@ select(
     entity(Author::class)
 )
 ```
+
+`selectFrom()` returns `SelectQueryWhereStep<T>`, so you cannot add `.distinct()` after it.
+For a DISTINCT selection, use `selectDistinct()` followed by `from()`:
+
+```kotlin
+selectDistinct(entity(Author::class))
+    .from(entity(Author::class))
+```
+
+`selectFrom()` selects only its first entity argument. To select multiple expressions, use `select()` followed by `from()` as shown in the [Select clause](#select-clause) section.
 
 #### Join For SelectFrom
 
