@@ -140,7 +140,7 @@ selectFrom(entity(Author::class))
 select(
     entity(Author::class)
 ).from(
-    entity(Employee::class)
+    entity(Author::class)
 )
 ```
 
