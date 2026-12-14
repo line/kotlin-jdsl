@@ -9,6 +9,7 @@ import com.linecorp.kotlinjdsl.dsl.jpql.queryPart
 import com.linecorp.kotlinjdsl.querymodel.jpql.entity.Entities
 import com.linecorp.kotlinjdsl.querymodel.jpql.join.Joins
 import com.linecorp.kotlinjdsl.querymodel.jpql.path.Paths
+import com.linecorp.kotlinjdsl.querymodel.jpql.predicate.Predicates
 import com.linecorp.kotlinjdsl.querymodel.jpql.select.SelectQueries
 import com.linecorp.kotlinjdsl.querymodel.jpql.select.SelectQuery
 import org.assertj.core.api.WithAssertions
@@ -149,6 +150,76 @@ class FromDslTest : WithAssertions {
                         entity2,
                         join1,
                         join2,
+                    ),
+            )
+
+        assertThat(actual).isEqualTo(expected)
+    }
+
+    @Test
+    fun `selectFrom() with association and entity joins`() {
+        // when
+        val selectFrom =
+            queryPart {
+                selectFrom(
+                    entity1,
+                    join(Book::authors),
+                    join(Author::class).on(path(BookAuthor::authorId).eq(path(Author::authorId))),
+                )
+            }.toQuery()
+
+        val actual: SelectQuery<Book> = selectFrom
+
+        // then
+        val expected =
+            SelectQueries.selectQuery(
+                returnType = Book::class,
+                distinct = false,
+                select = listOf(entity1),
+                from =
+                    listOf(
+                        entity1,
+                        join1,
+                        Joins.innerJoin(
+                            entity = entity2,
+                            predicate =
+                                Predicates.equal(
+                                    Paths.path(BookAuthor::authorId),
+                                    Paths.path(Author::authorId),
+                                ),
+                        ),
+                    ),
+            )
+
+        assertThat(actual).isEqualTo(expected)
+    }
+
+    @Test
+    fun `selectFrom() with a fetch join`() {
+        // when
+        val selectFrom =
+            queryPart {
+                selectFrom(
+                    entity1,
+                    fetchJoin(Book::authors),
+                )
+            }.toQuery()
+
+        val actual: SelectQuery<Book> = selectFrom
+
+        // then
+        val expected =
+            SelectQueries.selectQuery(
+                returnType = Book::class,
+                distinct = false,
+                select = listOf(entity1),
+                from =
+                    listOf(
+                        entity1,
+                        Joins.innerFetchJoin(
+                            entity = Entities.entity(BookAuthor::class),
+                            association = Paths.path(Book::authors),
+                        ),
                     ),
             )
 
