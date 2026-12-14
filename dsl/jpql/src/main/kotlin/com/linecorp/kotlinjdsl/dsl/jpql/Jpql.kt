@@ -2958,7 +2958,25 @@ open class Jpql : JpqlDsl {
         )
 
     /**
-     * Creates a select clause in a select from query.
+     * Creates a select clause combined with a from clause in a select query.
+     *
+     * This function is a convenience for the common case where you are selecting
+     * a single entity with optional joins. It is equivalent to calling
+     * [select][com.linecorp.kotlinjdsl.dsl.jpql.Jpql.select] with the given
+     * entity and [from][com.linecorp.kotlinjdsl.dsl.jpql.Jpql.from] with the
+     * entity and any additional [froms][com.linecorp.kotlinjdsl.querymodel.jpql.from.Fromable].
+     *
+     * Limitations:
+     * - Only supports selecting a single entity (unlike [select][com.linecorp.kotlinjdsl.dsl.jpql.Jpql.select]
+     *   which accepts multiple expressions).
+     * - Does not support [distinct][com.linecorp.kotlinjdsl.dsl.jpql.select.SelectQueryDistinctStep.distinct].
+     *   Use [select][com.linecorp.kotlinjdsl.dsl.jpql.Jpql.select].distinct().from() if you need distinct.
+     *
+     * @param T The type of the entity to select.
+     * @param expr The entity to select.
+     * @param froms Additional entities or joins to include in the FROM clause.
+     * @return A [SelectQueryWhereStep][com.linecorp.kotlinjdsl.dsl.jpql.select.SelectQueryWhereStep]
+     *         that allows adding WHERE and ORDER BY clauses.
      */
     @SinceJdsl("3.11.0")
     inline fun <reified T : Any> selectFrom(
