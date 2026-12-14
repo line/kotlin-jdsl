@@ -126,6 +126,87 @@ from(
 )
 ```
 
+### Select From clause
+
+Use `selectFrom()` to select a single [Entity](entities.md) and build the SELECT and FROM clauses in one call.
+Additional entities and [Joins](statements.md#joins-with-selectfrom) passed as `froms` appear only in the FROM clause, not the SELECT clause.
+This is equivalent to `select(entity).from(entity, *froms)`.
+
+```kotlin
+// selectFrom stmt
+selectFrom(entity(Author::class))
+
+// select and from stmt
+select(
+    entity(Author::class)
+).from(
+    entity(Author::class)
+)
+```
+
+`selectFrom()` returns `SelectQueryWhereStep<T>`, so you cannot chain `.distinct()` after it.
+To apply DISTINCT, use `selectDistinct()` followed by `from()`:
+
+```kotlin
+selectDistinct(entity(Author::class))
+    .from(entity(Author::class))
+```
+
+`selectFrom()` projects only the entity passed as its first argument. To project multiple expressions, use `select()` and `from()` separately, as shown in the [Select clause](statements.md#select-clause) section.
+
+#### Joins with selectFrom
+
+Pass joins to `selectFrom()` in the same way as to `from()`; see [Join](statements.md#join) above.
+
+```kotlin
+@Entity
+// ...
+class Book(
+    // ...
+
+    @OneToMany(mappedBy = "book", cascade = [CascadeType.ALL], orphanRemoval = true)
+    val authors: MutableSet<BookAuthor>,
+)
+
+@Entity
+// ...
+class BookAuthor(
+    @Id
+    @Column(name = "author_id")
+    val authorId: Long,
+) {
+    @Id
+    @ManyToOne
+    @JoinColumn(name = "isbn")
+    lateinit var book: Book
+}
+
+@Entity
+// ...
+class Author(
+    @Id
+    @Column(name = "author_id")
+    val authorId: Long,
+
+    // ...
+)
+
+selectFrom(
+    entity(Book::class),
+    join(Book::authors), // Association join
+    join(Author::class).on(path(BookAuthor::authorId).eq(path(Author::authorId))), // Entity join
+)
+```
+
+To assign an alias to a joined entity, call `as()` after `join()`:
+
+```kotlin
+selectFrom(
+    entity(Book::class),
+    join(Book::authors).`as`(entity(BookAuthor::class, "author")),
+)
+```
+
 ### Where clause
 
 Use `where()` and pass [Predicate](predicates.md) to restrict the data when building a where clause in the select statement.
