@@ -130,15 +130,15 @@ from(
 
 ### Select From clause
 
-`selectFrom()`은 하나의 [Entity](entities.md)를 선택하면서 from 절을 함께 만듭니다.
-추가 엔티티나 [join](statements.md#join-for-selectfrom)은 `froms`로 전달하며, select 절이 아닌 from 절에 포함됩니다.
+`selectFrom()`은 하나의 [Entity](entities.md)를 선택하면서 SELECT 절과 FROM 절을 한 번에 만듭니다.
+추가 엔티티나 [Joins](statements.md#joins-with-selectfrom)은 `froms`로 전달하며, SELECT 절이 아닌 FROM 절에 포함됩니다.
 이 단축 함수는 `select(entity).from(entity, *froms)`를 호출하는 것과 같습니다.
 
 ```kotlin
 // selectFrom stmt
 selectFrom(entity(Author::class))
 
-// select and from stms
+// select and from stmt
 select(
     entity(Author::class)
 ).from(
@@ -154,11 +154,11 @@ selectDistinct(entity(Author::class))
     .from(entity(Author::class))
 ```
 
-`selectFrom()`은 첫 번째 엔티티 인자 하나만 선택합니다. 여러 표현식을 선택하려면 위 [Select clause](#select-clause) 절의 예시처럼 `select()`와 `from()`을 사용합니다.
+`selectFrom()`은 첫 번째 엔티티 인자 하나만 선택합니다. 여러 표현식을 선택하려면 위 [Select clause](statements.md#select-clause) 절의 예시처럼 `select()`와 `from()`을 사용합니다.
 
-#### Join For SelectFrom
+#### Joins with selectFrom
 
-위의 [Join](statements.md#Join)과 동일한 역할을 합니다.
+`selectFrom()`에도 `from()`과 동일한 방식으로 조인을 전달할 수 있습니다. 자세한 내용은 위 [Join](statements.md#join) 절을 참고하세요.
 
 ```kotlin
 @Entity
@@ -195,12 +195,12 @@ class Author(
 
 selectFrom(
     entity(Book::class),
-    join(Book::authors), // Association Join
-    join(Author::class).on(path(BookAuthor::authorId).eq(path(Author::authorId))), // Join
+    join(Book::authors), // Association join
+    join(Author::class).on(path(BookAuthor::authorId).eq(path(Author::authorId))), // Entity join
 )
 ```
 
-`join()` 이후에 `as()`를 호출하는 것 또한 [Join](statements.md#Join)와 동일한 결과를 얻을 수 있습니다.
+조인한 엔티티에 별칭을 지정하려면 `join()` 뒤에 `as()`를 호출합니다.
 
 ```kotlin
 selectFrom(

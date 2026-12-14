@@ -128,15 +128,15 @@ from(
 
 ### Select From clause
 
-Use `selectFrom()` to select one [Entity](entities.md) and create its from clause at once.
-Pass additional entities or [joins](statements.md#join-for-selectfrom) as `froms`; they belong to the from clause, not the select clause.
-This shortcut is equivalent to calling `select(entity).from(entity, *froms)`.
+Use `selectFrom()` to select a single [Entity](entities.md) and build the SELECT and FROM clauses in one call.
+Additional entities and [Joins](statements.md#joins-with-selectfrom) passed as `froms` appear only in the FROM clause, not the SELECT clause.
+This is equivalent to `select(entity).from(entity, *froms)`.
 
 ```kotlin
 // selectFrom stmt
 selectFrom(entity(Author::class))
 
-// select and from stms
+// select and from stmt
 select(
     entity(Author::class)
 ).from(
@@ -144,19 +144,19 @@ select(
 )
 ```
 
-`selectFrom()` returns `SelectQueryWhereStep<T>`, so you cannot add `.distinct()` after it.
-For a DISTINCT selection, use `selectDistinct()` followed by `from()`:
+`selectFrom()` returns `SelectQueryWhereStep<T>`, so you cannot chain `.distinct()` after it.
+To apply DISTINCT, use `selectDistinct()` followed by `from()`:
 
 ```kotlin
 selectDistinct(entity(Author::class))
     .from(entity(Author::class))
 ```
 
-`selectFrom()` selects only its first entity argument. To select multiple expressions, use `select()` followed by `from()` as shown in the [Select clause](#select-clause) section.
+`selectFrom()` projects only the entity passed as its first argument. To project multiple expressions, use `select()` and `from()` separately, as shown in the [Select clause](statements.md#select-clause) section.
 
-#### Join For SelectFrom
+#### Joins with selectFrom
 
-It is the same as [Join](statements.md#Join) above.
+Pass joins to `selectFrom()` in the same way as to `from()`; see [Join](statements.md#join) above.
 
 ```kotlin
 @Entity
@@ -193,12 +193,12 @@ class Author(
 
 selectFrom(
     entity(Book::class),
-    join(Book::authors), // Association Join
-    join(Author::class).on(path(BookAuthor::authorId).eq(path(Author::authorId))), // Join
+    join(Book::authors), // Association join
+    join(Author::class).on(path(BookAuthor::authorId).eq(path(Author::authorId))), // Entity join
 )
 ```
 
-Calling 'as()' after 'join()' can also achieve the same result as [Join](statements.md#Join)
+To assign an alias to a joined entity, call `as()` after `join()`:
 
 ```kotlin
 selectFrom(
