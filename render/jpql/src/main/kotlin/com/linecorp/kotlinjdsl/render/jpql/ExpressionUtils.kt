@@ -15,7 +15,12 @@ internal object ExpressionUtils {
      * https://jakarta.ee/specifications/persistence/3.2/jakarta-persistence-spec-3.2#a486
      *
      * If all values in the IN or NOT IN clause are basic types, they can be grouped into a single parameter
-     * (e.g. `IN ?1` where `?1` is a `List`) for query plan caching optimization.
+     * (e.g. `IN ?1` where `?1` is a `List`) to reduce the number of query plan variations.
+     *
+     * Note: On Hibernate 6+, query plans with collection parameters are NOT cached
+     * (`SqmInterpretationsKey.isCacheable` returns `false`), so this optimization does not provide
+     * plan caching benefits. On Hibernate 5, this does provide plan caching benefits.
+     *
      * Other types (like Entities or Paths) often require individual rendering or specific serialization logic
      * (e.g. extracting an ID from an Entity) and therefore cannot be safely grouped into a single raw value collection.
      */
