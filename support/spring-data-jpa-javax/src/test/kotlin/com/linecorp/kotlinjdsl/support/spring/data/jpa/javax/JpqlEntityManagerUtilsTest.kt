@@ -444,8 +444,13 @@ class JpqlEntityManagerUtilsTest : WithAssertions {
 
         // then
         assertThat(actual.sortedQuery).isEqualTo(stringTypedQuery1)
+
+        // The enhancer is not created until the count query is requested
+        verify(exactly = 0) { QueryEnhancerFactoryAdaptor.forQuery(any()) }
+
         assertThat(actual.countQuery).isEqualTo(longTypedQuery1)
 
+        verify(exactly = 1) { QueryEnhancerFactoryAdaptor.forQuery(rendered1.query) }
         verify(exactly = 0) { queryEnhancer.applySorting(any()) }
 
         verifySequence {
