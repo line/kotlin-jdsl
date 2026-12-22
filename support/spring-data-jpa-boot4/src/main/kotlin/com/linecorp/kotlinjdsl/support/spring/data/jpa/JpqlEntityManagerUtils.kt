@@ -92,7 +92,8 @@ internal object JpqlEntityManagerUtils {
     ): EnhancedTypedQuery<T> {
         val rendered = JpqlRendererHolder.get().render(query, context)
 
-        val sortedQueryString = QueryUtils.applySorting(rendered.query, sort)
+        // An unsorted query does not need to be rewritten
+        val sortedQueryString = if (sort.isUnsorted) rendered.query else QueryUtils.applySorting(rendered.query, sort)
 
         return EnhancedTypedQuery(
             createQuery(entityManager, sortedQueryString, rendered.params, returnType.java),

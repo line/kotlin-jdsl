@@ -93,10 +93,14 @@ internal object JpqlEntityManagerUtils {
     ): EnhancedTypedQuery<T> {
         val rendered = JpqlRendererHolder.get().render(query, context)
 
-        val queryEnhancer = QueryEnhancerFactoryAdaptor.forQuery(rendered.query)
+        // Creating a QueryEnhancer parses the query, which is costly, so create it only when it is needed
+        val queryEnhancer by lazy(LazyThreadSafetyMode.NONE) { QueryEnhancerFactoryAdaptor.forQuery(rendered.query) }
+
+        // An unsorted query does not need to be rewritten
+        val sortedQueryString = if (sort.isUnsorted) rendered.query else queryEnhancer.applySorting(sort)
 
         return EnhancedTypedQuery(
-            createQuery(entityManager, queryEnhancer.applySorting(sort), rendered.params, returnType.java),
+            createQuery(entityManager, sortedQueryString, rendered.params, returnType.java),
         ) {
             // Use JDSL model to create the count query instead of relying on string parsing
             if (query is SelectQuery<*>) {
