@@ -128,6 +128,87 @@ from(
 )
 ```
 
+### Select From clause
+
+`selectFrom()`은 하나의 [Entity](entities.md)를 선택하면서 SELECT 절과 FROM 절을 한 번에 만듭니다.
+추가 엔티티나 [Joins](statements.md#joins-with-selectfrom)은 `froms`로 전달하며, SELECT 절이 아닌 FROM 절에 포함됩니다.
+이 단축 함수는 `select(entity).from(entity, *froms)`를 호출하는 것과 같습니다.
+
+```kotlin
+// selectFrom stmt
+selectFrom(entity(Author::class))
+
+// select and from stmt
+select(
+    entity(Author::class)
+).from(
+    entity(Author::class)
+)
+```
+
+`selectFrom()`은 `SelectQueryWhereStep<T>`를 반환하므로 뒤에 `.distinct()`를 호출할 수 없습니다.
+DISTINCT 선택에는 `selectDistinct()`와 `from()`을 사용합니다.
+
+```kotlin
+selectDistinct(entity(Author::class))
+    .from(entity(Author::class))
+```
+
+`selectFrom()`은 첫 번째 엔티티 인자 하나만 선택합니다. 여러 표현식을 선택하려면 위 [Select clause](statements.md#select-clause) 절의 예시처럼 `select()`와 `from()`을 사용합니다.
+
+#### Joins with selectFrom
+
+`selectFrom()`에도 `from()`과 동일한 방식으로 조인을 전달할 수 있습니다. 자세한 내용은 위 [Join](statements.md#join) 절을 참고하세요.
+
+```kotlin
+@Entity
+// ...
+class Book(
+    // ...
+
+    @OneToMany(mappedBy = "book", cascade = [CascadeType.ALL], orphanRemoval = true)
+    val authors: MutableSet<BookAuthor>,
+)
+
+@Entity
+// ...
+class BookAuthor(
+    @Id
+    @Column(name = "author_id")
+    val authorId: Long,
+) {
+    @Id
+    @ManyToOne
+    @JoinColumn(name = "isbn")
+    lateinit var book: Book
+}
+
+@Entity
+// ...
+class Author(
+    @Id
+    @Column(name = "author_id")
+    val authorId: Long,
+
+    // ...
+)
+
+selectFrom(
+    entity(Book::class),
+    join(Book::authors), // Association join
+    join(Author::class).on(path(BookAuthor::authorId).eq(path(Author::authorId))), // Entity join
+)
+```
+
+조인한 엔티티에 별칭을 지정하려면 `join()` 뒤에 `as()`를 호출합니다.
+
+```kotlin
+selectFrom(
+    entity(Book::class),
+    join(Book::authors).`as`(entity(BookAuthor::class, "author")),
+)
+```
+
 ### Where clause
 
 select statement의 where clause를 만들기 위해, `where()`를 사용할 수 있습니다.
