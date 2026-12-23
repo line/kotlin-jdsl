@@ -219,7 +219,7 @@ length(path(Book::title))
 locate("Book", path(Book::title))
 
 cast(path(Book::price)).asString()
-cast(path(Book::authorId)).asInt()
+cast(path(Book::authorId)).asInteger()
 cast(path(Book::authorId)).asLong()
 cast(path(Book::authorId)).asDouble()
 cast(path(Book::authorId)).asFloat()
