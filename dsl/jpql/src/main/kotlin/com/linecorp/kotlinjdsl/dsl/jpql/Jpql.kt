@@ -24,6 +24,7 @@ import com.linecorp.kotlinjdsl.dsl.jpql.join.impl.FetchJoinDsl
 import com.linecorp.kotlinjdsl.dsl.jpql.join.impl.JoinDsl
 import com.linecorp.kotlinjdsl.dsl.jpql.select.SelectQueryFromStep
 import com.linecorp.kotlinjdsl.dsl.jpql.select.SelectQueryOrderByStep
+import com.linecorp.kotlinjdsl.dsl.jpql.select.SelectQueryWhereStep
 import com.linecorp.kotlinjdsl.dsl.jpql.select.impl.SelectQueryFromStepDsl
 import com.linecorp.kotlinjdsl.dsl.jpql.select.impl.SetOperator
 import com.linecorp.kotlinjdsl.dsl.jpql.select.impl.SetOperatorQueryDsl
@@ -40,6 +41,7 @@ import com.linecorp.kotlinjdsl.querymodel.jpql.expression.Expression
 import com.linecorp.kotlinjdsl.querymodel.jpql.expression.Expressionable
 import com.linecorp.kotlinjdsl.querymodel.jpql.expression.Expressions
 import com.linecorp.kotlinjdsl.querymodel.jpql.expression.Subquery
+import com.linecorp.kotlinjdsl.querymodel.jpql.from.Fromable
 import com.linecorp.kotlinjdsl.querymodel.jpql.join.JoinType
 import com.linecorp.kotlinjdsl.querymodel.jpql.path.Path
 import com.linecorp.kotlinjdsl.querymodel.jpql.path.Pathable
@@ -2954,6 +2956,38 @@ open class Jpql : JpqlDsl {
             distinct = false,
             listOf(expr.toExpression()) + exprs.map { it.toExpression() },
         )
+
+    /**
+     * Creates a select clause combined with a from clause in a select query.
+     *
+     * This function is a convenience for the common case where you are selecting
+     * a single entity with optional joins. It is equivalent to calling
+     * [select][com.linecorp.kotlinjdsl.dsl.jpql.Jpql.select] with the given
+     * entity and [from][com.linecorp.kotlinjdsl.dsl.jpql.Jpql.from] with the
+     * entity and any additional [froms][com.linecorp.kotlinjdsl.querymodel.jpql.from.Fromable].
+     *
+     * Limitations:
+     * - Only supports selecting a single entity (unlike [select][com.linecorp.kotlinjdsl.dsl.jpql.Jpql.select]
+     *   which accepts multiple expressions).
+     * - Does not support [distinct][com.linecorp.kotlinjdsl.dsl.jpql.select.SelectQueryDistinctStep.distinct].
+     *   Use [select][com.linecorp.kotlinjdsl.dsl.jpql.Jpql.select].distinct().from() if you need distinct.
+     *
+     * @param T The type of the entity to select.
+     * @param expr The entity to select.
+     * @param froms Additional entities or joins to include in the FROM clause.
+     * @return A [SelectQueryWhereStep][com.linecorp.kotlinjdsl.dsl.jpql.select.SelectQueryWhereStep]
+     *         that allows adding WHERE and ORDER BY clauses.
+     */
+    @SinceJdsl("3.11.0")
+    inline fun <reified T : Any> selectFrom(
+        expr: Entityable<T>,
+        vararg froms: Fromable?,
+    ): SelectQueryWhereStep<T> =
+        select(expr)
+            .from(
+                expr,
+                *froms,
+            )
 
     /**
      * Creates a select clause in a select query.

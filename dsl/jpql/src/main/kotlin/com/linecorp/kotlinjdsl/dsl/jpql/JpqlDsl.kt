@@ -1,7 +1,6 @@
 package com.linecorp.kotlinjdsl.dsl.jpql
 
 import com.linecorp.kotlinjdsl.SinceJdsl
-import com.linecorp.kotlinjdsl.dsl.jpql.JpqlDsl.Constructor
 
 /**
  * Marker interface to represent the DSL for JPQL.
