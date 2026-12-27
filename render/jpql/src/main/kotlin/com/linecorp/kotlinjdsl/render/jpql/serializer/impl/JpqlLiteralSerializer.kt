@@ -97,7 +97,7 @@ class JpqlLiteralSerializer : JpqlSerializer<JpqlLiteral<*>> {
         part: JpqlLiteral.EnumLiteral<*>,
         writer: JpqlWriter,
     ) {
-        writer.write(part.enum::class.java.name + "." + part.enum.name)
+        writer.write(part.enum.declaringJavaClass.name + "." + part.enum.name)
     }
 
     private fun serializeNull(writer: JpqlWriter) {

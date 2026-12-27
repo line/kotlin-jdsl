@@ -31,6 +31,15 @@ class JpqlLiteralSerializerTest : WithAssertions {
     private val string2: String = "string2"
     private val singleQuote: String = "'"
 
+    private enum class Operator {
+        NEGATE {
+            override fun apply(value: Int): Int = -value
+        },
+        ;
+
+        abstract fun apply(value: Int): Int
+    }
+
     @Test
     fun handledType() {
         // when
@@ -212,6 +221,21 @@ class JpqlLiteralSerializerTest : WithAssertions {
         // then
         verifySequence {
             writer.write(BookAuthorType::class.java.name + "." + BookAuthorType.AUTHOR.name)
+        }
+    }
+
+    @Test
+    fun `serialize() can draw enum constant with a body`() {
+        // given
+        val part = Expressions.enumLiteral(Operator.NEGATE)
+        val context = TestRenderContext(serializer)
+
+        // when
+        sut.serialize(part as JpqlLiteral.EnumLiteral, writer, context)
+
+        // then
+        verifySequence {
+            writer.write(Operator::class.java.name + "." + Operator.NEGATE.name)
         }
     }
 }
