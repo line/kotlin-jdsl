@@ -218,6 +218,28 @@ class SelectExample : WithAssertions {
     }
 
     @Test
+    fun `books whose isbn is greater than 10 as a number`() {
+        // when
+        val query =
+            jpql {
+                select(
+                    path(Book::isbn),
+                ).from(
+                    entity(Book::class),
+                ).where(
+                    cast(path(Book::isbn)(Isbn::value)).asInteger().greaterThan(10),
+                ).orderBy(
+                    path(Book::isbn).asc(),
+                )
+            }
+
+        val actual = entityManager.createQuery(query, context).resultList
+
+        // then
+        assertThat(actual).isEqualTo(listOf(Isbn("11"), Isbn("12")))
+    }
+
+    @Test
     fun `the book with the biggest discounts`() {
         // when
         val query =

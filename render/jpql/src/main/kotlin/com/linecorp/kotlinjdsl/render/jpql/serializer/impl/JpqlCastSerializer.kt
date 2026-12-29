@@ -23,7 +23,17 @@ class JpqlCastSerializer : JpqlSerializer<JpqlCast<*>> {
         writer.writeParentheses {
             delegate.serialize(part.value, writer, context)
             writer.write(" AS ")
-            writer.write(part.type.simpleName!!)
+            writer.write(castTarget(part.type))
         }
     }
+
+    private fun castTarget(type: KClass<*>): String =
+        when (type) {
+            String::class -> "STRING"
+            Int::class -> "INTEGER"
+            Long::class -> "LONG"
+            Float::class -> "FLOAT"
+            Double::class -> "DOUBLE"
+            else -> type.simpleName!!
+        }
 }
