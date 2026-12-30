@@ -39,7 +39,7 @@ vertx-jdbc-client = { module = "io.vertx:vertx-jdbc-client", version = "5.2.3" }
 vertx-jdbc-client4 = { module = "io.vertx:vertx-jdbc-client", version = "4.5.36" }
 agroal-pool = { module = "io.agroal:agroal-pool", version = "3.3" }
 
-h2 = { module = "com.h2database:h2", version = "2.5.252" }
+h2 = { module = "com.h2database:h2", version = "2.6.260" }
 
 [plugins]
 spring-boot3 = { id = "org.springframework.boot", version.ref = "spring-boot3" }
